@@ -21,7 +21,7 @@ def get_weather_forecast(zip_code):
 
     req = urllib.request.Request(url)
     try:
-        with urllib.request.urlopen(req) as response:
+        with urllib.request.urlopen(req, timeout=30) as response:
             json_string = response.read()
             parsed_json = json.loads(json_string)
 
